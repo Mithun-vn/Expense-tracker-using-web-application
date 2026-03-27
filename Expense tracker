@@ -1,0 +1,170 @@
+<html>
+
+<head>
+
+    <title>Income and Expense Tracker</title>
+
+</head>
+
+<style>
+
+    body{
+
+        background-image: url("mass.png");
+
+          background-position: center;
+
+          background-repeat: no-repeat;
+
+          background-size: cover;
+
+          color: black;
+
+
+
+    
+
+     text-align: center;
+
+    font-style: normal;
+
+    font-weight: bold;
+
+    font-size: 20px;
+
+    }
+
+</style>
+
+
+
+<body>
+
+
+
+    <h2>Income and Expense Tracker</h2>
+
+
+
+    Description:
+
+    <input type="text" id="desc"><br><br>
+
+
+
+    Amount:
+
+    <input type="number" id="amt"><br><br>
+
+
+
+    Type:
+
+    <select id="type">
+
+        <option value="income">Income</option>
+
+        <option value="expense">Expense</option>
+
+    </select><br><br>
+
+
+
+    <button onclick="addItem()">Add</button>
+
+
+
+    <h3>Total Income: ₹ <span id="income">0</span></h3>
+
+    <h3>Total Expense: ₹ <span id="expense">0</span></h3>
+
+    <h3>Balance: ₹ <span id="balance">0</span></h3>
+
+    
+
+
+
+    <ul id="list"></ul>
+
+
+
+<script>
+
+
+
+    
+
+    var totalIncome = 0;
+
+    var totalExpense = 0;
+
+
+
+    function addItem() {
+
+
+
+        var description = document.getElementById("desc").value;
+
+        var amount = parseFloat(document.getElementById("amt").value);
+
+        var type = document.getElementById("type").value;
+
+
+
+        if(description == "" || isNaN(amount)) {
+
+            alert("Enter valid details");
+
+            return;
+
+        }
+
+
+
+        var li = document.createElement("li");
+
+
+
+        if(type == "income") {
+
+            totalIncome = totalIncome + amount;
+
+            li.innerHTML = description + " + ₹" + amount;
+
+        }
+
+        else {
+
+            totalExpense = totalExpense + amount;
+
+            li.innerHTML = description + " - ₹" + amount;
+
+        }
+
+
+
+        document.getElementById("list").appendChild(li);
+
+        document.getElementById("income").innerText = totalIncome;
+
+        document.getElementById("expense").innerText = totalExpense;
+
+        document.getElementById("balance").innerText = totalIncome - totalExpense;
+
+        document.getElementById("desc").value = "";
+
+        document.getElementById("amt").value = "";
+
+    }
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
+
